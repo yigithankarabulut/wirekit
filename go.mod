@@ -1,6 +1,6 @@
 module github.com/yigithankarabulut/wirekit
 
-go 1.25
+go 1.23
 
 require (
 	github.com/eclipse/paho.mqtt.golang v1.4.3

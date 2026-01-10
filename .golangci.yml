@@ -13,7 +13,6 @@ linters:
     - staticcheck
     - unused
     - ineffassign
-    
     - gocyclo
     - gocognit
     - dupl
@@ -25,7 +24,6 @@ linters:
     - nakedret
     - prealloc
     - nolintlint
-    
     - gosec
     - revive
     - gocritic
@@ -43,19 +41,6 @@ linters:
         - (io.Closer).Close
         - (*os.File).Close
         - (net.Conn).Close
-        - (*database/sql.DB).Close
-        - (*database/sql.Rows).Close
-        - (*redis.Client).Close
-        - (*redis.PubSub).Close
-        - (*redis.Queue).Close
-        - (*redis.Cache).Close
-        - (*mongo.Client).Close
-        - (*mongo.Database).Close
-        - (*kafka.Producer).Close
-        - (*kafka.Consumer).Close
-        - (*rabbitmq.Publisher).Close
-        - (*rabbitmq.Subscriber).Close
-        - (*mqtt.Client).Close
         - io.Copy
         - (*bytes.Buffer).WriteString
         - (*bytes.Buffer).Write
@@ -75,7 +60,6 @@ linters:
     goconst:
       min-len: 3
       min-occurrences: 3
-      ignore-tests: true
 
     gocritic:
       enabled-tags:
@@ -127,50 +111,17 @@ linters:
         - name: errorf
         - name: empty-block
         - name: superfluous-else
-        - name: unused-parameter
-          arguments:
-            - allowRegex: "^_"
         - name: unreachable-code
         - name: redefines-builtin-id
-        
+
     staticcheck:
       checks:
         - all
-        - -SA1019  # Deprecated
-        - -SA9003  # Empty branch
+        - -SA1019
+        - -SA9003
 
 formatters:
   enable:
     - gofmt
     - gofumpt
     - goimports
-
-issues:
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - dupl
-        - gosec
-        - goconst
-
-    - path: example/
-      linters:
-        - errcheck
-        - gosec
-        - gocritic
-        - unused
-
-    - linters:
-        - gocritic
-      text: "unnecessaryDefer"
-
-    - linters:
-        - govet
-      text: "shadow: declaration of \"err\""
-
-  exclude-dirs:
-    - vendor
-    - .git
-
-  max-issues-per-linter: 50
-  max-same-issues: 5

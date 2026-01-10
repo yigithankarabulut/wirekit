@@ -44,7 +44,7 @@ Paste any error messages or stack traces here
 
 ## Environment
 - **wirekit version**: [e.g., v0.1.0]
-- **Go version**: [e.g., go1.25.0]
+- **Go version**: [e.g., go1.23.0]
 - **OS**: [e.g., Ubuntu 22.04, macOS 14.0, Windows 11]
 - **Architecture**: [e.g., amd64, arm64]
 

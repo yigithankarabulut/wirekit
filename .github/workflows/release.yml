@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v5
         with:
-          go-version: '1.25'
+          go-version: '1.23'
 
       - name: Download dependencies
         run: go mod download
@@ -28,9 +28,9 @@ jobs:
         run: go test -v -race ./...
 
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v2.6
+          version: latest
           args: --timeout=5m
 
   release:
@@ -39,14 +39,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v5
         with:
-          go-version: '1.25'
+          go-version: '1.23'
 
       - name: Verify module
         run: |
@@ -60,16 +60,12 @@ jobs:
       - name: Generate changelog
         id: changelog
         run: |
-          # Extract changelog for this version
           VERSION=${{ steps.get_version.outputs.VERSION }}
           echo "Generating changelog for $VERSION"
-          
-          # Simple changelog generation from commits
-          git log --pretty=format:"- %s (%h)" $(git describe --tags --abbrev=0 HEAD^)..HEAD > RELEASE_NOTES.md || \
-          git log --pretty=format:"- %s (%h)" HEAD~10..HEAD > RELEASE_NOTES.md
+          git log --pretty=format:"- %s (%h)" $(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo HEAD~10)..HEAD > RELEASE_NOTES.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v2
         with:
           name: Release ${{ steps.get_version.outputs.VERSION }}
           body_path: RELEASE_NOTES.md
@@ -85,12 +81,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v5
         with:
-          go-version: '1.25'
+          go-version: '1.23'
 
       - name: Get the version
         id: get_version
@@ -98,7 +94,5 @@ jobs:
 
       - name: Update pkg.go.dev
         run: |
-          # Trigger pkg.go.dev to fetch the new version
           curl -s "https://proxy.golang.org/github.com/yigithankarabulut/wirekit/@v/${{ steps.get_version.outputs.VERSION }}.info" || true
           curl -s "https://sum.golang.org/lookup/github.com/yigithankarabulut/wirekit@${{ steps.get_version.outputs.VERSION }}" || true
-
