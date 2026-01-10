@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/yigithankarabulut/wirekit/discussions
+    about: Ask questions and discuss with the community
+  - name: Documentation
+    url: https://pkg.go.dev/github.com/yigithankarabulut/wirekit
+    about: Check out the documentation on pkg.go.dev
+
