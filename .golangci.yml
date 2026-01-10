@@ -1,0 +1,176 @@
+version: "2"
+
+run:
+  concurrency: 4
+  timeout: 3m
+  tests: false
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - ineffassign
+    
+    - gocyclo
+    - gocognit
+    - dupl
+    - goconst
+    - unconvert
+    - misspell
+    - whitespace
+    - dogsled
+    - nakedret
+    - prealloc
+    - nolintlint
+    
+    - gosec
+    - revive
+    - gocritic
+
+  settings:
+    errcheck:
+      check-type-assertions: false
+      check-blank: false
+      exclude-functions:
+        - fmt.Fprintln
+        - fmt.Fprintf
+        - fmt.Printf
+        - fmt.Print
+        - fmt.Println
+        - (io.Closer).Close
+        - (*os.File).Close
+        - (net.Conn).Close
+        - (*database/sql.DB).Close
+        - (*database/sql.Rows).Close
+        - (*redis.Client).Close
+        - (*redis.PubSub).Close
+        - (*redis.Queue).Close
+        - (*redis.Cache).Close
+        - (*mongo.Client).Close
+        - (*mongo.Database).Close
+        - (*kafka.Producer).Close
+        - (*kafka.Consumer).Close
+        - (*rabbitmq.Publisher).Close
+        - (*rabbitmq.Subscriber).Close
+        - (*mqtt.Client).Close
+        - io.Copy
+        - (*bytes.Buffer).WriteString
+        - (*bytes.Buffer).Write
+        - (*strings.Builder).WriteString
+        - (*strings.Builder).Write
+        - (net/http.ResponseWriter).Write
+
+    gocyclo:
+      min-complexity: 20
+
+    gocognit:
+      min-complexity: 30
+
+    dupl:
+      threshold: 150
+
+    goconst:
+      min-len: 3
+      min-occurrences: 3
+      ignore-tests: true
+
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - performance
+      disabled-checks:
+        - appendAssign
+        - hugeParam
+        - rangeValCopy
+        - commentedOutCode
+
+    gosec:
+      excludes:
+        - G104
+        - G304
+        - G401
+        - G501
+
+    nakedret:
+      max-func-lines: 30
+
+    prealloc:
+      simple: true
+      for-loops: false
+
+    revive:
+      confidence: 0.8
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: dot-imports
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: exported
+          arguments:
+            - checkPrivateReceivers
+            - sayRepetitiveInsteadOfStutters
+        - name: if-return
+        - name: increment-decrement
+        - name: var-naming
+        - name: var-declaration
+        - name: range
+        - name: receiver-naming
+        - name: time-naming
+        - name: unexported-return
+        - name: indent-error-flow
+        - name: errorf
+        - name: empty-block
+        - name: superfluous-else
+        - name: unused-parameter
+          arguments:
+            - allowRegex: "^_"
+        - name: unreachable-code
+        - name: redefines-builtin-id
+        
+    staticcheck:
+      checks:
+        - all
+        - -SA1019  # Deprecated
+        - -SA9003  # Empty branch
+
+formatters:
+  enable:
+    - gofmt
+    - gofumpt
+    - goimports
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - dupl
+        - gosec
+        - goconst
+
+    - path: example/
+      linters:
+        - errcheck
+        - gosec
+        - gocritic
+        - unused
+
+    - linters:
+        - gocritic
+      text: "unnecessaryDefer"
+
+    - linters:
+        - govet
+      text: "shadow: declaration of \"err\""
+
+  exclude-dirs:
+    - vendor
+    - .git
+
+  max-issues-per-linter: 50
+  max-same-issues: 5
