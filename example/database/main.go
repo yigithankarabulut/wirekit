@@ -91,13 +91,21 @@ func PostgresSQL() {
 		wirekit.Error("failed to connect with database/sql", zap.Error(err))
 		return
 	}
-	defer sqlDB.Close()
+	defer func() {
+		if err := sqlDB.Close(); err != nil {
+			wirekit.Error("failed to close database/sql", zap.Error(err))
+		}
+	}()
 
 	wirekit.Info("connected to postgres with database/sql")
 
 	rows, err := sqlDB.Query("SELECT * FROM users LIMIT 10")
 	if err == nil {
-		defer rows.Close()
+		defer func() {
+			if err := rows.Close(); err != nil {
+				wirekit.Error("failed to close rows", zap.Error(err))
+			}
+		}()
 	}
 }
 
